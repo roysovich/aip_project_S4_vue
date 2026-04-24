@@ -14,34 +14,34 @@ const routes = [
     component: HomeView
   },
   {
-    path: '/ad/:id',
-    name: 'ad',
+    path: "/ad/:id",
+    name: "ad",
     component: AdView,
     props: true
   },
   {
-    path: '/list',
-    name: 'list',
+    path: "/list",
+    name: "list",
     component: AdListView
   },
   {
-    path: '/new',
-    name: 'newAd',
+    path: "/new",
+    name: "newAd",
     component: NewAdView
   },
   {
-    path: '/login',
-    name: 'login',
+    path: "/login",
+    name: "login",
     component: LoginView
   },
   {
-    path: '/registration',
-    name: 'reg',
+    path: "/registration",
+    name: "reg",
     component: RegistrationView
   },
   {
-    path: '/orders',
-    name: 'orders',
+    path: "/orders",
+    name: "orders",
     component: OrdersView
   }
 ]
