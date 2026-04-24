@@ -17,9 +17,32 @@ export default {
     }
   },
   actions: {
-    registerUser({ commit }, { email, password }) {
-      // Здесь запрос на сервер для регистрации
-      commit('setUser', new User(1, email, password))
+    async registerUser({ commit }, { email, password }) {
+      commit('clearError', null, { root: true })
+      commit('setLoading', true, { root: true })
+
+      // Имитация запроса на сервер
+      let isRequestOk = true
+      let promise = new Promise(function(resolve) {
+        setTimeout(() => resolve('Done'), 3000)
+      })
+
+      try {
+        if (isRequestOk) {
+          await promise
+          commit('setUser', new User(1, email, password))
+          commit('setLoading', false, { root: true })
+        } else {
+          await promise
+          commit('setLoading', false, { root: true })
+          commit('setError', 'Ошибка регистрации', { root: true })
+          throw 'Упс... Ошибка регистрации'
+        }
+      } catch (error) {
+        commit('setLoading', false, { root: true })
+        commit('setError', error, { root: true })
+        throw error
+      }
     }
   },
   getters: {
