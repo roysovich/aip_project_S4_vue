@@ -74,15 +74,16 @@
     </v-main>
 
     <v-snackbar
-      v-model="error"
+      v-model="showError"
       multi-line
-      :timeout="2000"
-      color="primary"
+      :timeout="3000"
+      color="error"
     >
-      {{ error }}
+      {{ errorMessage }}
       
       <template v-slot:actions>
         <v-btn
+          color="white"
           variant="text"
           @click="closeError"
         >
@@ -118,8 +119,18 @@ export default {
         ]
       }
     },
-    error() {
+    errorMessage() {
       return this.$store.getters.error
+    },
+    showError: {
+      get() {
+        return this.$store.getters.error !== null
+      },
+      set(value) {
+        if (!value) {
+          this.closeError()
+        }
+      }
     }
   },
   methods: {
