@@ -1,55 +1,90 @@
-class Order {
-  constructor(name, phone, adId, userId, done = false, id = null) {
-    this.name = name
-    this.phone = phone
-    this.adId = adId
-    this.userId = userId
-    this.done = done
-    this.id = id || Date.now().toString()
-  }
-}
+<template>
+  <v-container>
+    <v-row justify="center">
+      <v-col cols="12" sm="8" lg="6">
+        <h1 class="text--secondary mb-3 mt-3">Orders</h1>
+        
+        <v-progress-circular
+          v-if="loading"
+          indeterminate
+          color="primary"
+          class="d-block mx-auto my-5"
+        ></v-progress-circular>
+        
+        <v-list v-else-if="orders.length > 0" subheader two-line flat>
+          <v-list-item
+            v-for="order in orders"
+            :key="order.id"
+          >
+            <template v-slot:prepend>
+              <v-list-item-action>
+                <v-checkbox
+                  :model-value="order.done"
+                  color="primary"
+                  @click="toggleOrderStatus(order)"
+                  :loading="order.updating"
+                  :disabled="order.updating"
+                ></v-checkbox>
+              </v-list-item-action>
+            </template>
+            
+            <v-list-item-content>
+              <v-list-item-title>{{ order.name }}</v-list-item-title>
+              <v-list-item-subtitle>{{ order.phone }}</v-list-item-subtitle>
+            </v-list-item-content>
+            
+            <template v-slot:append>
+              <v-list-item-action>
+                <v-btn 
+                  class="primary" 
+                  :to="'/ad/' + order.adId"
+                  :disabled="order.updating"
+                >
+                  Open
+                </v-btn>
+              </v-list-item-action>
+            </template>
+          </v-list-item>
+        </v-list>
+        
+        <div v-else-if="!loading" class="text-center my-5">
+          <p class="text--secondary">No orders yet</p>
+          <v-btn color="primary" to="/">Browse ads</v-btn>
+        </div>
+      </v-col>
+    </v-row>
+  </v-container>
+</template>
 
+<script>
 export default {
-  state: {
-    orders: []
-  },
-  mutations: {
-    createOrder(state, payload) {
-      state.orders.push(payload)
+  data() {
+    return {
+      updatingOrders: {}
     }
   },
-  actions: {
-    async createOrder({ commit }, { name, phone, adId, userId }) {
-      let payload = new Order(name, phone, adId, userId, false)
+  computed: {
+    loading() {
+      return this.$store.getters.loading
+    },
+    orders() {
+      return this.$store.getters.orders.map(order => ({
+        ...order,
+        updating: this.updatingOrders[order.id] || false
+      }))
+    }
+  },
+  methods: {
+    toggleOrderStatus(order) {
+      // Устанавливаем флаг обновления для этого заказа
+      this.$set(this.updatingOrders, order.id, true)
       
-      commit('clearError', null, { root: true })
-
-      // Имитация запроса на сервер
-      let isRequestOk = true
-      let promise = new Promise(function(resolve) {
-        setTimeout(() => resolve('Done'), 3000)
-      })
-
-      try {
-        if (isRequestOk) {
-          await promise
-          commit('createOrder', payload)
-          return Promise.resolve()
-        } else {
-          await promise
-          commit('setError', 'Ошибка создания заказа', { root: true })
-          throw new Error('Ошибка создания заказа')
-        }
-      } catch (error) {
-        commit('setError', error.message, { root: true })
-        throw error
-      }
-    }
-  },
-  getters: {
-    orders(state, getters) {
-      if (!getters.user) return []
-      return state.orders.filter(order => order.userId === getters.user.id)
+      this.$store.dispatch("markOrderDone", order.id)
+        .finally(() => {
+          // Снимаем флаг обновления
+          this.$set(this.updatingOrders, order.id, false)
+        })
     }
   }
 }
+</script>
