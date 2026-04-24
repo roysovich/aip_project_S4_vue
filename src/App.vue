@@ -30,11 +30,13 @@
 
     <v-app-bar app dark color="primary">
       <v-app-bar-nav-icon @click="drawer = !drawer"></v-app-bar-nav-icon>
-
+      
       <v-toolbar-title>
-        <v-btn to="/">Home</v-btn>
+        <v-btn to="/">
+          Home
+        </v-btn>
       </v-toolbar-title>
-
+      
       <v-spacer></v-spacer>
 
       <v-toolbar-items class="hidden-sm-and-down">
@@ -50,7 +52,7 @@
     </v-app-bar>
 
     <v-main>
-      <router-view />
+      <router-view></router-view>
     </v-main>
   </v-app>
 </template>
