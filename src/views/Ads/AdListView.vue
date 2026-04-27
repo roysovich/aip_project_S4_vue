@@ -20,13 +20,13 @@
         >
           <v-row>
             <v-col cols="4">
-              <v-img :src="ad.src" height="175px" cover></v-img>
+              <v-img :src="ad.image_url || ad.src" height="175px" cover></v-img>
             </v-col>
             
             <v-col cols="8">
               <h2 class="text--primary">{{ ad.title }}</h2>
               <p style="height: 85px; overflow: hidden; text-overflow: ellipsis;">
-                {{ ad.desc }}
+                {{ ad.description || ad.desc }}
               </p>
               <v-card-actions>
                 <v-spacer></v-spacer>
@@ -63,6 +63,9 @@ export default {
     myAds() {
       return this.$store.getters.myAds
     }
+  },
+  mounted() {
+    this.$store.dispatch('loadAds')
   }
 }
 </script>

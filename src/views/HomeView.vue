@@ -7,7 +7,7 @@
             <v-carousel-item
               v-for="ad in promoAds"
               :key="ad.id"
-              :src="ad.src"
+              :src="ad.image_url || ad.src"
               cover
             >
               <div class="ad-link">
@@ -32,14 +32,14 @@
         >
           <v-card>
             <v-img
-              :src="ad.src"
+              :src="ad.image_url || ad.src"
               height="200px"
               cover
             ></v-img>
             <v-card-title>
               <div>
                 <h3 class="headline mb-0">{{ ad.title }}</h3>
-                <div>{{ ad.desc.substring(0, 50) }}...</div>
+                <div>{{ (ad.description || ad.desc || '').substring(0, 50) }}...</div>
               </div>
             </v-card-title>
             <v-card-actions>
@@ -63,6 +63,9 @@ export default {
     ads() {
       return this.$store.getters.ads
     }
+  },
+  mounted() {
+    this.$store.dispatch('loadAds')
   }
 }
 </script>
